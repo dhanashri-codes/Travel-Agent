@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}WanderAI — AI Travel Planner{% endblock %}</title>
+  <meta name="description" content="AI-powered travel planner using IBM Watsonx.ai and Granite models" />
+
+  <!-- Bootstrap 5.3 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+  <!-- Custom CSS -->
+  <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet" />
+
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+<!-- ═══════════════════════  NAVBAR  ═══════════════════════ -->
+<nav class="navbar navbar-expand-lg wander-navbar sticky-top">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="/">
+      <span class="brand-icon">✈️</span>
+      <span class="brand-name">Wander<span class="brand-ai">AI</span></span>
+    </a>
+
+    <div class="d-flex align-items-center gap-2 ms-auto">
+      <!-- Dark mode toggle -->
+      <button class="btn btn-sm theme-toggle-btn" id="themeToggle" title="Toggle dark mode">
+        <i class="bi bi-moon-fill" id="themeIcon"></i>
+      </button>
+      <!-- Hamburger -->
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <i class="bi bi-list fs-4"></i>
+      </button>
+    </div>
+
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+        <li class="nav-item">
+          <a class="nav-link {% if request.path == '/' %}active{% endif %}" href="/">
+            <i class="bi bi-house-door me-1"></i>Home
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link {% if request.path == '/chat' %}active{% endif %}" href="/chat">
+            <i class="bi bi-chat-dots me-1"></i>Chat
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link {% if request.path == '/destinations' %}active{% endif %}" href="/destinations">
+            <i class="bi bi-geo-alt me-1"></i>Destinations
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link {% if request.path == '/itinerary' %}active{% endif %}" href="/itinerary">
+            <i class="bi bi-calendar3 me-1"></i>Itinerary
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link {% if request.path == '/budget' %}active{% endif %}" href="/budget">
+            <i class="bi bi-wallet2 me-1"></i>Budget
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link {% if request.path == '/tips' %}active{% endif %}" href="/tips">
+            <i class="bi bi-lightbulb me-1"></i>Tips
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════  API STATUS BADGE  ═══════════════════════ -->
+<div id="apiStatusBar" class="api-status-bar d-none">
+  <div class="container d-flex align-items-center justify-content-center gap-2 py-1">
+    <span id="apiStatusDot" class="status-dot"></span>
+    <small id="apiStatusText"></small>
+  </div>
+</div>
+
+<!-- ═══════════════════════  MAIN CONTENT  ═══════════════════════ -->
+<main>
+  {% block content %}{% endblock %}
+</main>
+
+<!-- ═══════════════════════  FOOTER  ═══════════════════════ -->
+<footer class="wander-footer mt-5">
+  <div class="container">
+    <div class="row gy-4">
+      <div class="col-lg-4">
+        <div class="d-flex align-items-center gap-2 mb-2">
+          <span>✈️</span>
+          <strong class="fs-5">Wander<span style="color:var(--orange)">AI</span></strong>
+        </div>
+        <p class="text-muted small">AI-powered travel planning with IBM Watsonx.ai and Granite models. Your intelligent travel companion.</p>
+      </div>
+      <div class="col-lg-2 col-6">
+        <h6 class="fw-semibold mb-3">Explore</h6>
+        <ul class="list-unstyled footer-links">
+          <li><a href="/destinations">Destinations</a></li>
+          <li><a href="/itinerary">Itinerary</a></li>
+          <li><a href="/budget">Budget</a></li>
+          <li><a href="/tips">Travel Tips</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-2 col-6">
+        <h6 class="fw-semibold mb-3">Powered by</h6>
+        <ul class="list-unstyled footer-links">
+          <li><a href="https://www.ibm.com/watsonx" target="_blank">IBM Watsonx.ai</a></li>
+          <li><a href="https://www.ibm.com/granite" target="_blank">IBM Granite</a></li>
+          <li><a href="https://flask.palletsprojects.com/" target="_blank">Flask</a></li>
+          <li><a href="https://getbootstrap.com/" target="_blank">Bootstrap</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4">
+        <h6 class="fw-semibold mb-3">Quick Chat</h6>
+        <p class="text-muted small">Ready to plan your next adventure?</p>
+        <a href="/chat" class="btn btn-sm btn-orange">
+          <i class="bi bi-chat-dots me-1"></i>Start Planning
+        </a>
+      </div>
+    </div>
+    <hr class="my-4" />
+    <div class="text-center text-muted small">
+      © 2024 WanderAI · Built with ❤️ using IBM Watsonx.ai · All rights reserved
+    </div>
+  </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Custom JS -->
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

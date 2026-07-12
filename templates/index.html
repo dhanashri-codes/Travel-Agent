@@ -1,0 +1,229 @@
+{% extends "base.html" %}
+{% block title %}WanderAI — AI Travel Planner | Home{% endblock %}
+
+{% block content %}
+
+<!-- ═══════  HERO  ═══════ -->
+<section class="hero-section">
+  <div class="hero-overlay"></div>
+  <div class="container position-relative z-1">
+    <div class="row justify-content-center text-center">
+      <div class="col-lg-8">
+        <div class="hero-badge animate-fadeInDown">
+          <i class="bi bi-stars me-1"></i> Powered by IBM Watsonx.ai &amp; Granite
+        </div>
+        <h1 class="hero-title animate-fadeInUp">
+          Your AI-Powered<br /><span class="text-orange">Travel Planner</span>
+        </h1>
+        <p class="hero-subtitle animate-fadeIn">
+          Plan your dream vacation with WanderAI — intelligent destination recommendations,
+          personalized itineraries, and smart budget planning, all powered by IBM Granite.
+        </p>
+        <div class="d-flex flex-wrap gap-3 justify-content-center animate-fadeInUp" style="animation-delay:.3s">
+          <a href="/chat" class="btn btn-hero-primary">
+            <i class="bi bi-chat-dots me-2"></i>Start Planning Now
+          </a>
+          <a href="/destinations" class="btn btn-hero-secondary">
+            <i class="bi bi-compass me-2"></i>Explore Destinations
+          </a>
+        </div>
+
+        <!-- Stats bar -->
+        <div class="hero-stats animate-fadeInUp" style="animation-delay:.5s">
+          <div class="hero-stat">
+            <span class="stat-number">12+</span>
+            <span class="stat-label">Destinations</span>
+          </div>
+          <div class="hero-stat-divider"></div>
+          <div class="hero-stat">
+            <span class="stat-number">AI</span>
+            <span class="stat-label">Powered</span>
+          </div>
+          <div class="hero-stat-divider"></div>
+          <div class="hero-stat">
+            <span class="stat-number">∞</span>
+            <span class="stat-label">Itineraries</span>
+          </div>
+          <div class="hero-stat-divider"></div>
+          <div class="hero-stat">
+            <span class="stat-number">24/7</span>
+            <span class="stat-label">Assistant</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-wave">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z"/></svg>
+  </div>
+</section>
+
+<!-- ═══════  FEATURE CARDS  ═══════ -->
+<section class="section-pad">
+  <div class="container">
+    <div class="section-header text-center mb-5">
+      <span class="section-badge">What WanderAI Can Do</span>
+      <h2 class="section-title">Everything You Need to Travel Smart</h2>
+      <p class="section-subtitle">From destination discovery to day-by-day planning — all AI-powered</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-4 col-md-6">
+        <a href="/chat" class="feature-card-link">
+          <div class="feature-card animate-card">
+            <div class="feature-icon-wrap" style="--icon-color:#3b82d4">
+              <i class="bi bi-chat-heart-fill"></i>
+            </div>
+            <h5 class="feature-title">AI Travel Chat</h5>
+            <p class="feature-desc">Ask anything — best time to visit, visa info, hidden gems, local food. Your AI travel expert, always on.</p>
+            <span class="feature-link">Chat now <i class="bi bi-arrow-right-short"></i></span>
+          </div>
+        </a>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <a href="/itinerary" class="feature-card-link">
+          <div class="feature-card animate-card">
+            <div class="feature-icon-wrap" style="--icon-color:#f97316">
+              <i class="bi bi-calendar3-fill"></i>
+            </div>
+            <h5 class="feature-title">Itinerary Generator</h5>
+            <p class="feature-desc">Get complete day-wise plans with morning, afternoon &amp; evening activities, food, hotels and transport tips.</p>
+            <span class="feature-link">Generate <i class="bi bi-arrow-right-short"></i></span>
+          </div>
+        </a>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <a href="/budget" class="feature-card-link">
+          <div class="feature-card animate-card">
+            <div class="feature-icon-wrap" style="--icon-color:#10b981">
+              <i class="bi bi-wallet2-fill"></i>
+            </div>
+            <h5 class="feature-title">Budget Calculator</h5>
+            <p class="feature-desc">Enter your budget and travel duration — get personalized destination suggestions with full cost breakdowns.</p>
+            <span class="feature-link">Calculate <i class="bi bi-arrow-right-short"></i></span>
+          </div>
+        </a>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <a href="/destinations" class="feature-card-link">
+          <div class="feature-card animate-card">
+            <div class="feature-icon-wrap" style="--icon-color:#8b5cf6">
+              <i class="bi bi-geo-alt-fill"></i>
+            </div>
+            <h5 class="feature-title">Destination Explorer</h5>
+            <p class="feature-desc">Browse 12+ curated destinations across India &amp; the world with highlights, seasons and budget info.</p>
+            <span class="feature-link">Explore <i class="bi bi-arrow-right-short"></i></span>
+          </div>
+        </a>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <a href="/tips" class="feature-card-link">
+          <div class="feature-card animate-card">
+            <div class="feature-icon-wrap" style="--icon-color:#ec4899">
+              <i class="bi bi-bag-check-fill"></i>
+            </div>
+            <h5 class="feature-title">Packing &amp; Tips</h5>
+            <p class="feature-desc">Smart packing checklists, safety tips, app recommendations, and local customs guide for every traveler.</p>
+            <span class="feature-link">View tips <i class="bi bi-arrow-right-short"></i></span>
+          </div>
+        </a>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <a href="/chat" class="feature-card-link">
+          <div class="feature-card animate-card">
+            <div class="feature-icon-wrap" style="--icon-color:#f59e0b">
+              <i class="bi bi-stars"></i>
+            </div>
+            <h5 class="feature-title">IBM Granite AI</h5>
+            <p class="feature-desc">Backed by IBM's enterprise-grade Granite language models via Watsonx.ai for accurate, trustworthy travel advice.</p>
+            <span class="feature-link">Learn more <i class="bi bi-arrow-right-short"></i></span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════  POPULAR DESTINATIONS PREVIEW  ═══════ -->
+<section class="section-pad bg-surface">
+  <div class="container">
+    <div class="section-header text-center mb-5">
+      <span class="section-badge">Top Picks</span>
+      <h2 class="section-title">Popular Destinations</h2>
+      <p class="section-subtitle">From Himalayan peaks to tropical beaches — discover your next adventure</p>
+    </div>
+    <div class="row g-3">
+      {% set previews = [
+        {"name":"Goa","icon":"🏖️","type":"Beach","tag":"India"},
+        {"name":"Manali","icon":"🏔️","type":"Mountains","tag":"India"},
+        {"name":"Kerala","icon":"🌴","type":"Nature","tag":"India"},
+        {"name":"Dubai","icon":"🌆","type":"Luxury","tag":"UAE"},
+        {"name":"Thailand","icon":"🛕","type":"Culture","tag":"Thailand"},
+        {"name":"Bali","icon":"🌺","type":"Beach","tag":"Indonesia"}
+      ] %}
+      {% for dest in previews %}
+      <div class="col-lg-2 col-md-4 col-6">
+        <a href="/destinations" class="dest-mini-card">
+          <div class="dest-mini-icon">{{ dest.icon }}</div>
+          <div class="dest-mini-name">{{ dest.name }}</div>
+          <div class="dest-mini-meta">{{ dest.type }}</div>
+          <div class="dest-mini-tag">{{ dest.tag }}</div>
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="text-center mt-4">
+      <a href="/destinations" class="btn btn-outline-primary">
+        <i class="bi bi-grid me-2"></i>View All Destinations
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════  HOW IT WORKS  ═══════ -->
+<section class="section-pad">
+  <div class="container">
+    <div class="section-header text-center mb-5">
+      <span class="section-badge">Simple Process</span>
+      <h2 class="section-title">How WanderAI Works</h2>
+    </div>
+    <div class="row g-4 justify-content-center">
+      <div class="col-lg-3 col-md-6 text-center">
+        <div class="step-circle">1</div>
+        <h6 class="fw-semibold mt-3">Tell Us Your Preferences</h6>
+        <p class="text-muted small">Share your budget, travel style, preferred season, and duration.</p>
+      </div>
+      <div class="col-lg-3 col-md-6 text-center">
+        <div class="step-circle">2</div>
+        <h6 class="fw-semibold mt-3">AI Analyzes Options</h6>
+        <p class="text-muted small">IBM Granite processes your request and finds the perfect match.</p>
+      </div>
+      <div class="col-lg-3 col-md-6 text-center">
+        <div class="step-circle">3</div>
+        <h6 class="fw-semibold mt-3">Get Your Plan</h6>
+        <p class="text-muted small">Receive a complete itinerary, budget breakdown, and travel tips.</p>
+      </div>
+      <div class="col-lg-3 col-md-6 text-center">
+        <div class="step-circle">4</div>
+        <h6 class="fw-semibold mt-3">Explore &amp; Enjoy</h6>
+        <p class="text-muted small">Pack your bags and head off on your perfectly planned adventure!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════  CTA BANNER  ═══════ -->
+<section class="cta-section">
+  <div class="container text-center">
+    <h2 class="cta-title">Ready to Plan Your Dream Trip? 🌍</h2>
+    <p class="cta-subtitle">Let WanderAI create a personalized travel plan just for you — powered by IBM Watsonx.ai</p>
+    <a href="/chat" class="btn btn-hero-primary me-3">
+      <i class="bi bi-chat-dots me-2"></i>Chat with WanderAI
+    </a>
+    <a href="/itinerary" class="btn btn-hero-secondary">
+      <i class="bi bi-calendar3 me-2"></i>Generate Itinerary
+    </a>
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+{% block title %}WanderAI — Destinations{% endblock %}
+
+{% block content %}
+<section class="section-pad">
+  <div class="container">
+
+    <!-- Header -->
+    <div class="page-header text-center mb-5">
+      <span class="section-badge">Explore the World</span>
+      <h2 class="section-title">Popular Destinations</h2>
+      <p class="section-subtitle">Discover handpicked destinations across India and the world — with highlights, seasons, and budget info</p>
+    </div>
+
+    <!-- Filters -->
+    <div class="filter-bar mb-4 d-flex flex-wrap gap-2 justify-content-center">
+      <button class="filter-btn active" data-filter="all">🌍 All</button>
+      <button class="filter-btn" data-filter="India">🇮🇳 India</button>
+      <button class="filter-btn" data-filter="International">🌐 International</button>
+      <button class="filter-btn" data-filter="Beach">🏖️ Beach</button>
+      <button class="filter-btn" data-filter="Mountains">🏔️ Mountains</button>
+      <button class="filter-btn" data-filter="Culture">🏰 Culture</button>
+      <button class="filter-btn" data-filter="Adventure">⛰️ Adventure</button>
+      <button class="filter-btn" data-filter="Luxury">💎 Luxury</button>
+      <button class="filter-btn" data-filter="Budget">🟢 Budget</button>
+    </div>
+
+    <!-- Destination Cards Grid -->
+    <div class="row g-4" id="destinationGrid">
+      {% for dest in destinations %}
+      <div class="col-lg-4 col-md-6 dest-card-wrap"
+           data-country="{{ dest.country }}"
+           data-type="{{ dest.type }}"
+           data-budget="{{ dest.budget }}">
+        <div class="dest-card">
+          <!-- Card top with icon -->
+          <div class="dest-card-top">
+            <div class="dest-card-icon">{{ dest.icon }}</div>
+            <div class="dest-type-badge">{{ dest.type }}</div>
+            <div class="dest-country-badge">{{ dest.country }}</div>
+          </div>
+
+          <!-- Card body -->
+          <div class="dest-card-body">
+            <div class="d-flex align-items-start justify-content-between mb-2">
+              <h5 class="dest-name">{{ dest.name }}</h5>
+              <span class="budget-badge budget-{{ dest.budget | lower | replace(' ', '-') }}">
+                {{ dest.budget }}
+              </span>
+            </div>
+            <p class="dest-desc">{{ dest.desc }}</p>
+
+            <!-- Highlights -->
+            <div class="dest-highlights mb-3">
+              {% for h in dest.highlights %}
+              <span class="highlight-tag">✦ {{ h }}</span>
+              {% endfor %}
+            </div>
+
+            <!-- Meta row -->
+            <div class="dest-meta d-flex justify-content-between align-items-center">
+              <div>
+                <i class="bi bi-calendar3 me-1 text-muted"></i>
+                <small class="text-muted">{{ dest.season }}</small>
+              </div>
+              <div>
+                <i class="bi bi-currency-rupee me-1 text-muted"></i>
+                <small class="text-muted">{{ dest.avg_cost }}</small>
+              </div>
+            </div>
+
+            <!-- Action buttons -->
+            <div class="d-flex gap-2 mt-3">
+              <a href="/itinerary?dest={{ dest.name }}"
+                 class="btn btn-sm btn-orange flex-fill">
+                <i class="bi bi-calendar3 me-1"></i>Plan Trip
+              </a>
+              <a href="/chat?q=Tell me about {{ dest.name }} travel guide"
+                 class="btn btn-sm btn-outline-primary flex-fill">
+                <i class="bi bi-chat-dots me-1"></i>Ask AI
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <!-- No results -->
+    <div id="noResults" class="text-center py-5 d-none">
+      <div style="font-size:3rem">🔍</div>
+      <h5 class="mt-3">No destinations found</h5>
+      <p class="text-muted">Try a different filter combination</p>
+      <button class="btn btn-orange" data-filter="all" onclick="resetFilter()">Show All</button>
+    </div>
+
+    <!-- AI Ask Banner -->
+    <div class="ai-ask-banner mt-5">
+      <div class="row align-items-center">
+        <div class="col-md-8">
+          <h5 class="mb-1">🤖 Can't find your perfect destination?</h5>
+          <p class="mb-0 text-muted">Ask WanderAI for personalized recommendations based on your travel style, season, and budget.</p>
+        </div>
+        <div class="col-md-4 text-md-end mt-3 mt-md-0">
+          <a href="/chat" class="btn btn-orange">
+            <i class="bi bi-chat-dots me-2"></i>Ask WanderAI
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+const filterBtns = document.querySelectorAll('.filter-btn');
+const cards      = document.querySelectorAll('.dest-card-wrap');
+const noResults  = document.getElementById('noResults');
+
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', function() {
+    filterBtns.forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    const f = this.dataset.filter;
+    applyFilter(f);
+  });
+});
+
+function applyFilter(f) {
+  let visible = 0;
+  cards.forEach(card => {
+    const country = card.dataset.country;
+    const type    = card.dataset.type;
+    const budget  = card.dataset.budget;
+    const show    = f === 'all'
+      || country === f
+      || type.includes(f)
+      || budget  === f
+      || (f === 'International' && country !== 'India')
+      || (f === 'Budget' && budget === 'Budget');
+
+    card.style.display = show ? '' : 'none';
+    if (show) visible++;
+  });
+  noResults.classList.toggle('d-none', visible > 0);
+}
+
+function resetFilter() {
+  filterBtns.forEach(b => b.classList.remove('active'));
+  document.querySelector('[data-filter="all"]').classList.add('active');
+  applyFilter('all');
+}
+
+// Pre-fill itinerary page destination from URL
+const urlParams = new URLSearchParams(window.location.search);
+const destParam = urlParams.get('dest');
+if (destParam) {
+  document.querySelectorAll('a[href^="/itinerary"]').forEach(a => {
+    if (a.href.includes(destParam)) a.classList.add('active');
+  });
+}
+</script>
+{% endblock %}

@@ -1,0 +1,233 @@
+{% extends "base.html" %}
+{% block title %}WanderAI — Budget Calculator{% endblock %}
+
+{% block content %}
+<section class="section-pad">
+  <div class="container">
+
+    <div class="page-header text-center mb-5">
+      <span class="section-badge">Smart Budget Planning</span>
+      <h2 class="section-title">Travel Budget Calculator</h2>
+      <p class="section-subtitle">Enter your budget and preferences to get AI-powered destination suggestions with cost breakdowns</p>
+    </div>
+
+    <div class="row g-4">
+      <!-- Budget Form -->
+      <div class="col-lg-4">
+        <div class="form-panel">
+          <h5 class="form-panel-title">
+            <i class="bi bi-wallet2 me-2 text-orange"></i>Your Budget Details
+          </h5>
+
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Total Budget (₹) <span class="text-danger">*</span></label>
+            <div class="input-group">
+              <span class="input-group-text">₹</span>
+              <input type="number" id="budgetAmount" class="form-control"
+                placeholder="e.g. 30000" min="1000" />
+            </div>
+          </div>
+
+          <!-- Budget slider -->
+          <div class="mb-3">
+            <input type="range" class="form-range budget-range" id="budgetSlider"
+              min="5000" max="500000" step="5000" value="30000" />
+            <div class="d-flex justify-content-between">
+              <small class="text-muted">₹5K</small>
+              <small class="text-muted fw-semibold text-orange" id="sliderLabel">₹30,000</small>
+              <small class="text-muted">₹5L</small>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Trip Duration</label>
+            <select id="budgetDays" class="form-select">
+              <option value="3">3 Days</option>
+              <option value="5" selected>5 Days</option>
+              <option value="7">7 Days</option>
+              <option value="10">10 Days</option>
+              <option value="14">14 Days</option>
+              <option value="21">21 Days</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Number of Travelers</label>
+            <select id="budgetTravelers" class="form-select">
+              <option value="1" selected>Solo (1 person)</option>
+              <option value="2">Couple (2 persons)</option>
+              <option value="3">Small Group (3–4)</option>
+              <option value="5">Family / Group (5+)</option>
+            </select>
+          </div>
+
+          <div class="mb-4">
+            <label class="form-label fw-semibold">Travel Preference</label>
+            <select id="budgetType" class="form-select">
+              <option value="any">🌍 Any Style</option>
+              <option value="beach">🏖️ Beach &amp; Coastal</option>
+              <option value="mountains">🏔️ Mountains &amp; Trekking</option>
+              <option value="culture">🏰 Culture &amp; Heritage</option>
+              <option value="adventure">⛰️ Adventure Sports</option>
+              <option value="honeymoon">💕 Honeymoon / Romantic</option>
+              <option value="family">👨‍👩‍👧 Family Trip</option>
+              <option value="backpacking">🎒 Budget Backpacking</option>
+            </select>
+          </div>
+
+          <button class="btn btn-orange w-100 btn-lg" id="calcBtn">
+            <i class="bi bi-stars me-2"></i>Find Destinations
+          </button>
+          <div class="text-center mt-2">
+            <small class="text-muted">Powered by IBM Granite AI</small>
+          </div>
+        </div>
+
+        <!-- Budget overview card -->
+        <div class="budget-summary-card mt-3" id="budgetSummaryCard">
+          <div class="d-flex justify-content-between mb-2">
+            <span class="text-muted small">Total Budget</span>
+            <span class="fw-bold" id="sumTotal">—</span>
+          </div>
+          <div class="d-flex justify-content-between mb-2">
+            <span class="text-muted small">Duration</span>
+            <span class="fw-bold" id="sumDays">—</span>
+          </div>
+          <div class="d-flex justify-content-between mb-2">
+            <span class="text-muted small">Daily Budget</span>
+            <span class="fw-bold text-orange" id="sumDaily">—</span>
+          </div>
+          <div class="d-flex justify-content-between">
+            <span class="text-muted small">Category</span>
+            <span class="fw-bold" id="sumCategory">—</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Result Panel -->
+      <div class="col-lg-8">
+        <div id="budgetPlaceholder" class="result-placeholder">
+          <div class="placeholder-icon">💰</div>
+          <h4>Destination Suggestions Appear Here</h4>
+          <p class="text-muted">Enter your budget details and click <strong>Find Destinations</strong> to get AI-powered travel recommendations</p>
+          <div class="placeholder-features">
+            <span>🟢 Budget options</span>
+            <span>🟡 Mid-range picks</span>
+            <span>🔴 Luxury choices</span>
+            <span>💰 Cost breakdown</span>
+            <span>💡 Money-saving tips</span>
+          </div>
+        </div>
+
+        <div id="budgetLoading" class="result-loading d-none">
+          <div class="loading-plane">💰</div>
+          <h5 class="mt-3">Crunching the numbers...</h5>
+          <p class="text-muted">Finding the best destinations for your budget</p>
+          <div class="loading-bar"><div class="loading-bar-inner"></div></div>
+        </div>
+
+        <div id="budgetResult" class="result-panel d-none">
+          <div class="result-header d-flex align-items-center justify-content-between mb-4">
+            <div>
+              <h4 id="budgetResultTitle" class="mb-0">💰 Budget-Smart Destinations</h4>
+              <small class="text-muted" id="budgetResultMeta"></small>
+            </div>
+            <button class="btn btn-sm btn-outline-secondary" id="copyBudgetBtn">
+              <i class="bi bi-clipboard me-1"></i>Copy
+            </button>
+          </div>
+          <div id="budgetContent" class="result-content"></div>
+          <div class="followup-bar mt-4">
+            <i class="bi bi-chat-dots me-2 text-orange"></i>
+            <span class="text-muted small">Want a full itinerary for any of these? </span>
+            <a href="/itinerary" class="text-decoration-none ms-1 small fw-semibold">Generate Itinerary →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+const slider      = document.getElementById('budgetSlider');
+const amountInput = document.getElementById('budgetAmount');
+const sliderLabel = document.getElementById('sliderLabel');
+
+function formatINR(val) {
+  return new Intl.NumberFormat('en-IN', {style:'currency',currency:'INR',maximumFractionDigits:0}).format(val);
+}
+
+slider.addEventListener('input', function() {
+  amountInput.value = this.value;
+  sliderLabel.textContent = formatINR(this.value);
+});
+
+amountInput.addEventListener('input', function() {
+  const v = Math.min(Math.max(parseInt(this.value)||0, 5000), 500000);
+  slider.value = v;
+  sliderLabel.textContent = formatINR(v);
+});
+
+function updateSummary() {
+  const total   = parseInt(amountInput.value) || 0;
+  const days    = parseInt(document.getElementById('budgetDays').value);
+  const daily   = Math.floor(total / days);
+  const cat     = daily < 2500 ? '🟢 Budget' : daily < 7000 ? '🟡 Mid-range' : '🔴 Luxury';
+
+  document.getElementById('sumTotal').textContent    = total ? formatINR(total) : '—';
+  document.getElementById('sumDays').textContent     = `${days} days`;
+  document.getElementById('sumDaily').textContent    = total ? formatINR(daily) + '/day' : '—';
+  document.getElementById('sumCategory').textContent = total ? cat : '—';
+}
+
+['budgetDays','budgetTravelers'].forEach(id =>
+  document.getElementById(id).addEventListener('change', updateSummary));
+amountInput.addEventListener('input', updateSummary);
+slider.addEventListener('input', updateSummary);
+updateSummary();
+
+document.getElementById('calcBtn').addEventListener('click', async () => {
+  const budget    = parseInt(amountInput.value);
+  const days      = document.getElementById('budgetDays').value;
+  const travelers = document.getElementById('budgetTravelers').value;
+  const type      = document.getElementById('budgetType').value;
+
+  if (!budget || budget < 1000) {
+    amountInput.classList.add('is-invalid');
+    amountInput.focus();
+    return;
+  }
+  amountInput.classList.remove('is-invalid');
+
+  const daily = Math.floor(budget / parseInt(days));
+
+  document.getElementById('budgetPlaceholder').classList.add('d-none');
+  document.getElementById('budgetResult').classList.add('d-none');
+  document.getElementById('budgetLoading').classList.remove('d-none');
+
+  try {
+    const res  = await fetch('/api/budget', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({budget, days, travelers, travel_type: type}),
+    });
+    const data = await res.json();
+    document.getElementById('budgetLoading').classList.add('d-none');
+    document.getElementById('budgetResult').classList.remove('d-none');
+    document.getElementById('budgetResultMeta').textContent = `${formatINR(budget)} total · ${days} days · ${formatINR(daily)}/day`;
+    document.getElementById('budgetContent').innerHTML = data.suggestions || data.error;
+  } catch (err) {
+    document.getElementById('budgetLoading').classList.add('d-none');
+    document.getElementById('budgetPlaceholder').classList.remove('d-none');
+    alert('Error. Please try again.');
+  }
+});
+
+document.getElementById('copyBudgetBtn')?.addEventListener('click', () => {
+  const text = document.getElementById('budgetContent').innerText;
+  navigator.clipboard.writeText(text);
+});
+</script>
+{% endblock %}

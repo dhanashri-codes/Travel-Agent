@@ -1,0 +1,203 @@
+{% extends "base.html" %}
+{% block title %}WanderAI — Travel Tips & Packing Guide{% endblock %}
+
+{% block content %}
+<section class="section-pad">
+  <div class="container">
+
+    <div class="page-header text-center mb-5">
+      <span class="section-badge">Travel Smart</span>
+      <h2 class="section-title">Travel Tips &amp; Packing Guide</h2>
+      <p class="section-subtitle">Everything you need to know before you go — from packing essentials to safety tips</p>
+    </div>
+
+    <!-- AI Custom Tips -->
+    <div class="ai-tips-section mb-5">
+      <div class="row align-items-center">
+        <div class="col-md-8">
+          <h5 class="fw-semibold mb-1"><i class="bi bi-stars text-orange me-2"></i>Get AI-Powered Custom Tips</h5>
+          <p class="text-muted mb-0">Tell WanderAI your destination and travel style for personalized packing lists and tips</p>
+        </div>
+        <div class="col-md-4 mt-3 mt-md-0">
+          <div class="input-group">
+            <input type="text" id="tipsDestInput" class="form-control" placeholder="Destination (e.g. Goa, Thailand)" />
+            <button class="btn btn-orange" id="getTipsBtn">
+              <i class="bi bi-stars"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="aiTipsResult" class="mt-3 result-content d-none"></div>
+      <div id="aiTipsLoading" class="text-center py-3 d-none">
+        <div class="spinner-border spinner-border-sm text-orange me-2"></div>
+        <span class="text-muted">WanderAI is preparing your tips...</span>
+      </div>
+    </div>
+
+    <hr class="my-5" />
+
+    <!-- Packing Checklist -->
+    <div class="section-header mb-4">
+      <h3 class="fw-bold">🧳 Essential Packing Checklist</h3>
+      <p class="text-muted">The ultimate packing guide — check off items as you pack</p>
+    </div>
+
+    <div class="row g-4 mb-5">
+      {% for category in packing_categories %}
+      <div class="col-lg-6">
+        <div class="packing-card">
+          <div class="packing-card-header">
+            <h6 class="mb-0">{{ category.category }}</h6>
+            <span class="packing-count">{{ category.items | length }} items</span>
+          </div>
+          <ul class="packing-list">
+            {% for item in category.items %}
+            <li class="packing-item">
+              <label class="d-flex align-items-start gap-2">
+                <input type="checkbox" class="packing-checkbox mt-1" />
+                <span>{{ item }}</span>
+              </label>
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <hr class="my-5" />
+
+    <!-- Travel Tips Grid -->
+    <div class="section-header mb-4">
+      <h3 class="fw-bold">💡 Pro Travel Tips</h3>
+      <p class="text-muted">Tried-and-tested advice from experienced travelers</p>
+    </div>
+
+    <div class="row g-3 mb-5">
+      {% for tip in travel_tips %}
+      <div class="col-lg-6">
+        <div class="tip-card">
+          <div class="tip-icon">{{ tip.icon }}</div>
+          <div class="tip-content">
+            <h6 class="tip-title">{{ tip.title }}</h6>
+            <p class="tip-text">{{ tip.tip }}</p>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <hr class="my-5" />
+
+    <!-- Seasonal Guide -->
+    <div class="section-header mb-4">
+      <h3 class="fw-bold">🗓️ Best Time to Travel — India</h3>
+    </div>
+    <div class="row g-3 mb-5">
+      <div class="col-md-4">
+        <div class="season-card season-winter">
+          <div class="season-icon">❄️</div>
+          <h6 class="season-title">Winter (Nov–Feb)</h6>
+          <p class="season-subtitle">Best for South India &amp; beaches</p>
+          <ul class="season-list">
+            <li>🏖️ Goa — Beaches &amp; nightlife</li>
+            <li>🏰 Rajasthan — Forts &amp; deserts</li>
+            <li>🌴 Kerala — Backwaters &amp; Ayurveda</li>
+            <li>🐘 Corbett — Wildlife safaris</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="season-card season-summer">
+          <div class="season-icon">☀️</div>
+          <h6 class="season-title">Summer (Mar–Jun)</h6>
+          <p class="season-subtitle">Best for hill stations &amp; the North</p>
+          <ul class="season-list">
+            <li>🏔️ Manali — Snow &amp; adventure</li>
+            <li>⛰️ Ladakh — Bike trips</li>
+            <li>🍵 Darjeeling — Tea gardens</li>
+            <li>🌿 Coorg — Coffee estates</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="season-card season-monsoon">
+          <div class="season-icon">🌧️</div>
+          <h6 class="season-title">Monsoon (Jul–Oct)</h6>
+          <p class="season-subtitle">Best for lush landscapes</p>
+          <ul class="season-list">
+            <li>🌊 Kerala — Monsoon magic</li>
+            <li>🌿 Coorg — Misty forests</li>
+            <li>🐠 Andaman — Underwater beauty</li>
+            <li>🌺 Bali — Rice terraces</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Emergency Info -->
+    <div class="emergency-banner">
+      <div class="row align-items-center">
+        <div class="col-md-8">
+          <h5 class="mb-2">🆘 Important Emergency Numbers — India</h5>
+          <div class="row g-2">
+            <div class="col-sm-3"><div class="emergency-item"><strong>100</strong><span>Police</span></div></div>
+            <div class="col-sm-3"><div class="emergency-item"><strong>101</strong><span>Fire</span></div></div>
+            <div class="col-sm-3"><div class="emergency-item"><strong>102</strong><span>Ambulance</span></div></div>
+            <div class="col-sm-3"><div class="emergency-item"><strong>1363</strong><span>Tourist Help</span></div></div>
+          </div>
+        </div>
+        <div class="col-md-4 text-md-end mt-3 mt-md-0">
+          <p class="mb-1 text-muted small">For international travel emergencies</p>
+          <p class="mb-0 fw-semibold">Indian Embassy Hotline: <br />+91-11-2301-4104</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Packing checkboxes — persist state
+document.querySelectorAll('.packing-checkbox').forEach((cb, idx) => {
+  const key = `pack_${idx}`;
+  cb.checked = localStorage.getItem(key) === '1';
+  cb.addEventListener('change', function() {
+    localStorage.setItem(key, this.checked ? '1' : '0');
+    this.closest('.packing-item').classList.toggle('checked', this.checked);
+  });
+  if (cb.checked) cb.closest('.packing-item').classList.add('checked');
+});
+
+document.getElementById('getTipsBtn').addEventListener('click', async () => {
+  const dest  = document.getElementById('tipsDestInput').value.trim();
+  const type  = 'general';
+  if (!dest) { document.getElementById('tipsDestInput').focus(); return; }
+
+  document.getElementById('aiTipsResult').classList.add('d-none');
+  document.getElementById('aiTipsLoading').classList.remove('d-none');
+
+  try {
+    const res  = await fetch('/api/tips', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({destination: dest, travel_type: type}),
+    });
+    const data = await res.json();
+    document.getElementById('aiTipsLoading').classList.add('d-none');
+    document.getElementById('aiTipsResult').classList.remove('d-none');
+    document.getElementById('aiTipsResult').innerHTML = data.tips || data.error;
+  } catch (err) {
+    document.getElementById('aiTipsLoading').classList.add('d-none');
+    alert('Error. Please try again.');
+  }
+});
+
+document.getElementById('tipsDestInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') document.getElementById('getTipsBtn').click();
+});
+</script>
+{% endblock %}
